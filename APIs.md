@@ -1,3 +1,4 @@
+
 ## Authorisation APIs
 
 ### Generate JWT Auth Token
@@ -24,5 +25,32 @@ mutation registerAttendance($token: String!, $session_start: DateTime!, $session
   {
     id
   }
+}
+```
+
+## Status Updates API
+
+### FetchDataStatusUpdates API
+
+```graphql
+mutation FetchDataStatusUpdates($data: [StatusInput]!, $date: Date!, $token: String!)
+{
+  FetchDailyStatusUpdates(data:$data,date:$date,token:$token)
+  {
+    ids
+  }
+}
+```
+```json
+{ 
+  "date": "<date of status updates in ISO Date>",
+  "token": "<token of staff level user>",
+  "data": [
+    {
+      "timestamp": "<ISO DateTime>",
+      "username": "<username>",
+      "status": "<status update content>"
+    }
+  ]
 }
 ```
