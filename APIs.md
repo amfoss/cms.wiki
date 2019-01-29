@@ -1,4 +1,3 @@
-
 ## Authorisation APIs
 
 ### Generate JWT Auth Token
@@ -25,6 +24,13 @@ mutation registerAttendance($token: String!, $session_start: DateTime!, $session
   {
     id
   }
+}
+```
+```json
+{
+	  "token": "<user's own token>",
+	  "session_start": "<ISO DateTime>",
+  	  "session_end": "<ISO DateTime>"
 }
 ```
 
