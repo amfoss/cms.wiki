@@ -1,6 +1,9 @@
 # Commonly Encountered Errors
 
-## Installing Python Virtual Environment
+# Database related errors
+``` python manage.py makemigrations activity blog gallery gsoc members pages status```
+ 
+# Installing Python Virtual Environment using VirtualEnvWrapper
 
 After installing python virtual environment, you may encounter the following errors
 
