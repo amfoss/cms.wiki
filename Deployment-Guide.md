@@ -1,3 +1,6 @@
+# Heroku Deployment 
+
+# AWS Deployment
 ## 01.  Server Configuration
 ### A.  Create AWS EC2 Instance & Connect to Server
  - Amazon EC2 Instance - 1GB RAM / Dedicated IP  
