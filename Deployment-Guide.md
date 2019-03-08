@@ -1,6 +1,5 @@
-# Heroku Deployment 
+# AWS Deployment Guide
 
-# AWS Deployment
 ## 01.  Server Configuration
 ### A.  Create AWS EC2 Instance & Connect to Server
  - Amazon EC2 Instance - 1GB RAM / Dedicated IP  
@@ -96,11 +95,10 @@ and update/add all configuration details
 ```
 ## 04.  Gunicorn Configuration
 
-### A.  Open ```gunicorn_start``` in editor
+### A.  Configure  ``gunicorn_start``
 ```bash
 (cms) amfoss@ip-xxx-xx-xx-xxx: /var/www/cms $ vim /var/www/cms/bin/gunicorn_start
 ```
-###  B. Configure  ``gunicorn_start``
 ```bash
 #!/bin/bash
 NAME="framework"                          
@@ -134,13 +132,34 @@ exec ./bin/gunicorn ${DJANGO_WSGI_MODULE}:application \
   --log-level=debug \
   --log-file=-
 ```
-###  C. Run  ``gunicorn_start``
+###  b. Run  ``gunicorn_start``
 ```bash
 (cms) amfoss@ip-xxx-xx-xx-xxx: /var/www/cms $ /var/www/cms/bin/gunicorn_start
 ```
 ## 05. Superviser Configuration 
+### A.  Configure Superviser
+```bash
+$ vim /etc/supervisor/conf.d/amfoss.conf
+```
+```
+[program:amfoss]
+directory = /var/www/cms									 ; Directory of app
+command = /var/www/cms/bin/gunicorn_start                    ; Command to start app
+user =  amfoss                                               ; User to run as
+stdout_logfile = /var/www/cms/logs/gunicorn_supervisor.log   ; Where to write log messages
+redirect_stderr = true                                 		 ; Save stderr in the same log
+environment=LANG=en_US.UTF-8,LC_ALL=en_US.UTF-8              ; Set UTF-8 as default encoding
 
+[supervisord]
+logfile=/var/www/cms/logs/supervisord.log ; (main log file;default $CWD/supervisord.log)
+logfile_maxbytes=50MB        ; (max main logfile bytes b4 rotation;default 50MB)
+logfile_backups=10           ; (num of main logfile rotation backups;default 10)
+loglevel=info                ; (log level;default info; others: debug,warn,trace)
+nodaemon=false               ; (start in foreground if true;default false)
+minfds=1024                  ; (min. avail startup file descriptors;default 1024)
+minprocs=200                 ; (min. avail process descriptors;default 200)
 
+```
 ### B. Create the file to store  log 
 ```bash
 $ mkdir -p /var/www/cms/logs/
@@ -149,9 +168,66 @@ $ touch /var/www/cms/logs/gunicorn_supervisor.log
 ### C. Start App
 ```bash
 $ sudo supervisorctl reread
-amfoss: available
 $ sudo supervisorctl update
-amfoss: added process group
 ```
 
-## 06. Ngnix Configuration
+## 06. Nginx Configuration
+### A. Configure Ngnix
+```bash
+$ sudo service nginx start
+$ vim /etc/nginx/sites-available/amfoss
+```
+```
+upstream app_server {
+    server unix:/var/www/cms/run/gunicorn.sock fail_timeout=0;
+}
+
+server {
+    listen 80;
+    server_name aswinshenoy.com;
+    client_max_body_size 4G;
+    keepalive_timeout 5;
+
+    add_header Strict-Transport-Security "max-age=15768000; includeSubdomains;";
+    add_header X-Frame-Options DENY;
+
+    access_log /var/www/cms/logs/nginx-access.log;
+    error_log /var/www/cms/logs/nginx-error.log;
+
+    location /static/ {
+        alias   /var/www/cms/staticfiles/;
+        expires 3d;
+    }
+
+    location /  {
+        try_files $uri @proxy_to_app;
+    }
+
+    location @proxy_to_app {
+        proxy_pass_header Server;
+        proxy_set_header Host $http_host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_redirect off;
+        proxy_buffering off;
+        proxy_connect_timeout 60;
+        proxy_read_timeout 60;
+        proxy_pass   http://app_server;
+    }
+
+    error_page 500 502 503 504 /500.html;
+    location = /500.html {
+        root /var/www/cms/templates/;
+    }
+}
+```
+### Create Symbolic Link
+```bash
+$ cd /etc/nginx/sites-enabled
+$ sudo ln -s ../sites-available/amfoss
+$ sudo systemctl restart nginx
+```
+The amfoss CMS will be live on port 80 now.
