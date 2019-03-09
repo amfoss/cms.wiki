@@ -36,7 +36,7 @@ Shall the new role be allowed to create more new roles? (y/n) n
 ```
 ### B. Create Database
 ```
-postgres@ip-xxx-xx-xx-xxx: ~ $ createdb --owner=cms amfoss
+postgres@ip-xxx-xx-xx-xxx: ~ $ createdb --owner=amfoss cms
 postgres@ip-xxx-xx-xx-xxx: ~ $ logout
 ```
 
