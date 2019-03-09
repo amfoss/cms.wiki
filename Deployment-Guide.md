@@ -17,7 +17,7 @@ $ sudo apt-get install binutils git libpq-dev python-dev python-setuptools pytho
 
 ### C. Clone the Code
 ```bash
-$ sudo git clone https://gitlab.com/amfoss/cms.git
+$ sudo git clone https://github.com/amfoss/cms.git
 ```
 
 ---
