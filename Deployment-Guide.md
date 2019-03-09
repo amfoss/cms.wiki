@@ -12,7 +12,7 @@ $ ssh -i "<FILE_NAME>.pem"  ubuntu@ec2-XXX-XXX-XXX-XXX.XX-XXXX-X.compute.amazona
 ### B.  Install Requirments for GNU/Linux
 ```bash
 $ sudo apt-get update
-$ sudo apt-get install binutils git libpq-dev python-dev python-setuptools python-virtualenv postgresql postgresql-contrib gdal-bin nginx supervisor memcached build-essential
+$ sudo apt-get install binutils git libpq-dev python-dev python-setuptools virtualenv python-virtualenv postgresql postgresql-contrib gdal-bin nginx supervisor memcached build-essential
 ```
 
 ### C. Clone the Code
