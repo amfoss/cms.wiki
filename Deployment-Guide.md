@@ -183,7 +183,7 @@ upstream app_server {
 
 server {
     listen 80;
-    server_name aswinshenoy.com;
+    server_name beta.amfoss.in;
     client_max_body_size 4G;
     keepalive_timeout 5;
 
