@@ -45,20 +45,6 @@ postgres@ip-xxx-xx-xx-xxx: ~ $ logout
 $ sudo groupadd --system amfoss
 $ sudo useradd --system --gid amfoss --shell /bin/bash --home /var/www/cms/ amfoss
 ```
-### D. Set DB in Django Settings
-Update the Database configuration in ``settings.py``
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'cms',
-        'USER': 'amfoss',
-        'PASSWORD': '<YOUR PASSWORD HERE>',
-        'HOST': 'localhost',
-        'PORT': '',  # Set to empty string for default.
-    }
-}
-```
 ---
 
 ## 03. Django Configuration
@@ -74,11 +60,19 @@ amfoss@ip-xxx-xx-xx-xxx: /var/www/cms $ virtualenv -p python3 .
 amfoss@ip-xxx-xx-xx-xxx: /var/www/cms $ source bin/activate
 (cms) amfoss@ip-xxx-xx-xx-xxx: /var/www/cms $ pip install -r requirements.txt
 ```
-### C. Set Configuration Variables
-Copy from sample environment configuration variables in ``.env.example``,  or create a new `.env` file,
-and update/add all configuration details
-```bash
-(cms) amfoss@ip-xxx-xx-xx-xxx: /var/www/cms $ cp .env.example .env
+### C. Create server_settings.py
+Add the Database configuration in ``server_settings.py``
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'cms',
+        'USER': 'amfoss',
+        'PASSWORD': '<YOUR PASSWORD HERE>',
+        'HOST': 'localhost',
+        'PORT': '',  # Set to empty string for default.
+    }
+}
 ```
 ### D. Make Database Migrations
 ```bash
@@ -133,7 +127,11 @@ exec ./bin/gunicorn ${DJANGO_WSGI_MODULE}:application \
   --log-level=debug \
   --log-file=-
 ```
-###  b. Run  ``gunicorn_start``
+###  b. Give execution permission to ``gunicorn_start``
+```bash
+(cms) amfoss@ip-xxx-xx-xx-xxx: /var/www/cms $ chmod +x /var/www/cms/bin/gunicorn_start
+```
+###  c. Run  ``gunicorn_start``
 ```bash
 (cms) amfoss@ip-xxx-xx-xx-xxx: /var/www/cms $ /var/www/cms/bin/gunicorn_start
 ```
