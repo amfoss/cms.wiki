@@ -230,3 +230,41 @@ $ sudo ln -s ../sites-available/amfoss
 $ sudo systemctl restart nginx
 ```
 The amfoss CMS will be live on port 80 now.
+
+### Secure SSL with Let's Encrypt
+To begin with, ensure that a public ip is set up on the server and that an A Record is created to point the domain to that IP.
+
+Install the certbot client by following the instructions available at [Certbot website](https://certbot.eff.org/).
+
+After installation, run the following command to obtain a certificate.
+
+```bash
+$ sudo certbot --nginx -d junior.inctf.in
+```
+
+This will automatically obtain a certificate and modify the nginx configuration as well.
+
+### Bringing the website online
+
+Open the nginx configuration file for the website, /etc/nginx/sites-available/amfoss and
+enable HTTP/2 support by modifying the following line:
+
+```nginx
+listen 443 server ssl;
+```
+
+to the following
+
+```nginx
+listen 443 server ssl http2;
+```
+
+Restart the nginx server with the command
+```bash
+$ sudo systemctl restart nginx
+```
+
+Check if the service is running in port 443 by running `netstat`
+```bash
+$ sudo netstat -anltp
+```
