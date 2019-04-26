@@ -1,7 +1,7 @@
 # Commonly Encountered Errors
 
 # Database related errors
-``` python manage.py makemigrations activity blog gallery gsoc members pages status```
+``` python manage.py makemigrations activity blog gallery gsoc members pages status tasks```
  
 # Installing Python Virtual Environment using VirtualEnvWrapper
 
