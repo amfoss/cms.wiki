@@ -194,7 +194,7 @@ server {
     error_log /var/www/cms/logs/nginx-error.log;
 
     location /static/ {
-        alias   /var/www/cms/staticfiles/;
+        alias   /var/www/cms/static/;
         expires 3d;
     }
 
