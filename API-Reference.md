@@ -12,13 +12,14 @@ mutation TokenAuth($username: String!, $password: String!) {
 ```
 Read more about [Authorisation APIs](https://django-graphql-jwt.domake.io/en/stable/quickstart.html)
 
-## Status Updates
+## Attendance
+
+### Log Attendance
 ```graphql
-mutation($data: [StatusInput]!, $token:String!)
-{
-  FetchDailyStatusUpdates(data: $data, token: $token)
+mutation($username: String!, $password: String!, $start: DateTime!, $end: DateTime!){
+  LogAttendance(username: $username, password: $password, start: $start, end: $end)
   {
-    ids
+    id
   }
 }
 ```
