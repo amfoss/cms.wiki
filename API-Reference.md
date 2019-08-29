@@ -24,3 +24,15 @@ mutation($username: String!, $password: String!, $time: DateTime!, $secret: Stri
   }
 }
 ```
+
+### Leave Record
+```graphql
+mutation RecordLeaveToday($userId: String!, $reason: String!, $type: String!, $botToken: String!, $token: String!)
+        {
+          RecordLeaveToday(userId: $userId, reason: $reason, type: $type, botToken: $botToken, token: $token)
+          {
+            id
+          }
+        }
+
+```
