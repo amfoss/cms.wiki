@@ -16,10 +16,8 @@ Read more about [Authorisation APIs](https://django-graphql-jwt.domake.io/en/sta
 
 ### Log Attendance
 ```graphql
-mutation($username: String!, $password: String!, $time: DateTime!, $secret: String!, $list: String!)
-{
-  LogAttendance(username: $username, password: $password,time: $time, secret: $secret, list: $list)
-  {
+mutation($username: String!, $password: String!, $time: DateTime!, $secret: String!, $list: String!){
+  LogAttendance(username: $username, password: $password,time: $time, secret: $secret, list: $list){
     id
   }
 }
@@ -27,12 +25,9 @@ mutation($username: String!, $password: String!, $time: DateTime!, $secret: Stri
 
 ### Leave Record
 ```graphql
-mutation RecordLeaveToday($userId: String!, $reason: String!, $type: String!, $botToken: String!, $token: String!)
-        {
-          RecordLeaveToday(userId: $userId, reason: $reason, type: $type, botToken: $botToken, token: $token)
-          {
-            id
-          }
-        }
-
+mutation RecordLeaveToday($userId: String!, $reason: String!, $type: String!, $botToken: String!,$token:String!{
+  RecordLeaveToday(userId: $userId, reason: $reason, type: $type, botToken: $botToken, token: $token){
+    id
+  }
+}
 ```
