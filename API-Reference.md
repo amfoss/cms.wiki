@@ -16,8 +16,9 @@ Read more about [Authorisation APIs](https://django-graphql-jwt.domake.io/en/sta
 
 ### Log Attendance
 ```graphql
-mutation($username: String!, $password: String!, $time: DateTime!, $secret: String!, $list: String!){
-  LogAttendance(username: $username, password: $password,time: $time, secret: $secret, list: $list){
+mutation logAttendance($username: String!, $password: String!, $list: [String]) {
+  LogAttendance(username: $username, password: $password, list: $list)
+	{
     id
   }
 }
