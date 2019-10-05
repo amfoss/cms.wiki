@@ -1,7 +1,7 @@
 # Commonly Encountered Errors
 
 # Database related errors
-``` python manage.py makemigrations activity members status tasks attendance```
+``` python manage.py makemigrations attendance activity college members status tasks registration```
  
 # Installing Python Virtual Environment using VirtualEnvWrapper
 
