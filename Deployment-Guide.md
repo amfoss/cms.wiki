@@ -17,6 +17,7 @@ $ sudo apt-get install binutils git libpq-dev python-dev python-setuptools virtu
 
 ### C. Clone the Code
 ```bash
+$ cd /var/www/
 $ sudo git clone https://github.com/amfoss/cms.git
 ```
 
@@ -44,6 +45,7 @@ postgres@ip-xxx-xx-xx-xxx: ~ $ logout
 ```bash
 $ sudo groupadd --system amfoss
 $ sudo useradd --system --gid amfoss --shell /bin/bash --home /var/www/cms/ amfoss
+$ chown amfoss /var/www/cms -R
 ```
 ---
 
@@ -239,7 +241,7 @@ Install the certbot client by following the instructions available at [Certbot w
 After installation, run the following command to obtain a certificate.
 
 ```bash
-$ sudo certbot --nginx -d junior.inctf.in
+$ sudo certbot --nginx -d api.amfoss.in
 ```
 
 This will automatically obtain a certificate and modify the nginx configuration as well.
